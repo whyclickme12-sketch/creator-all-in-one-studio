@@ -155,7 +155,7 @@ def contest_check(rule, m, path, srt, post):
     return bad, eye
 
 
-def check(path, known, size=(1080, 1920), rule=None, srt=None, post=None):
+def check(path, known, size=(1080, 1920), silent_ok=False, rule=None, srt=None, post=None):
     m = probe(path)
     bad, facts = [], [f"{m['dur']:.2f}초", f"{m['w']}x{m['h']}"]
     if rule is None and (m["w"], m["h"]) != size:
@@ -171,7 +171,7 @@ def check(path, known, size=(1080, 1920), rule=None, srt=None, post=None):
                 bad.append(f"음량을 {abs(target - lufs):.1f}dB {'올리기' if lufs < target else '내리기'}")
             if peak > MAX_PEAK:
                 bad.append(f"최대 음량을 {MAX_PEAK}dB 이하로")
-    else:
+    elif not silent_ok:
         bad.append("소리 없음")
     bl = black(path)
     if bl:
@@ -194,10 +194,17 @@ def main(argv=None):
     ap.add_argument("--contest", help="contests.json의 이름")
     ap.add_argument("--srt", help="영상 속 글자를 옮긴 자막 파일(영상 하나일 때)")
     ap.add_argument("--post", help="게시글 본문 텍스트 파일")
+    ap.add_argument("--size", default="1080x1920", help="가로 영상은 1920x1080")
+    ap.add_argument("--silent-ok", action="store_true", help="삽입용이라 소리가 없어도 됨")
     ap.add_argument("--library", help="같은 영상을 찾을 폴더")
     ap.add_argument("--seen", default=str(HERE / "seen.json"))
     ap.add_argument("--remember", action="store_true")
     a = ap.parse_args(argv)
+    try:
+        w, h = a.size.lower().split("x")
+        size = (int(w), int(h))
+    except ValueError:
+        ap.error("--size는 1920x1080처럼 쓴다")
     if a.srt and len(a.videos) > 1:
         ap.error("--srt는 영상 하나일 때만 쓴다")
     rules = json.loads((HERE / "contests.json").read_text("utf-8"))
@@ -224,7 +231,7 @@ def main(argv=None):
             # 이미 기록한 바로 그 파일을 다시 검사할 때 자기 자신과 겹친다고 하지 않는다.
             own = sha256(v)
             others = [k for k in known if not (k["sha256"] == own and k["name"] == name)]
-            facts, bad, eye, me = check(v, others, rule=rule, srt=srt, post=post)
+            facts, bad, eye, me = check(v, others, size=size, silent_ok=a.silent_ok, rule=rule, srt=srt, post=post)
         except (RuntimeError, OSError, ValueError, KeyError) as e:
             print(f"검사 못 함 | {name} | {e}")
             code = 2

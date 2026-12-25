@@ -51,6 +51,13 @@ class T(unittest.TestCase):
     def test_no_audio(self):
         self.assertIn("소리 없음", self.cli(make(self.d / "mute.mp4", audio=False))[1])
 
+    def test_size_and_silent_options(self):
+        p = make(self.d / "wide.mp4", size="1920x1080", audio=False)
+        self.assertEqual(self.cli(p, "--size", "1920x1080", "--silent-ok")[0], 0)
+        out = self.cli(p)[1]
+        self.assertIn("크기가", out)
+        self.assertIn("소리 없음", out)
+
     def test_duplicates(self):
         same = self.d / "copy.mp4"
         same.write_bytes(Path(self.ok).read_bytes())
