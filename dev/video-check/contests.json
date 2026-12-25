@@ -45,5 +45,21 @@
     "min_short_side": null, "containers": null, "max_mb": null,
     "text_video": [], "text_post": [], "banned": [],
     "manual": ["영어 자막", "공식 워터마크: 오른쪽 위, 1080p 기준 너비 400px, 위·오른쪽 여백 20px", "단편은 1~20분, 광고는 3분 미만", "공개 SNS에 태그해 올린 주소", "노래를 만든 날의 요금제 증빙"]
+  },
+  "OMNI TOKYO": {
+    "deadline": "2027-01-01 16:59", "source": "https://www.omnitokyo.com/2027/ (공용 일감판 12/25 18:27 피클 확인, 공개 목록 검색으로 대조)",
+    "formats": [{"name": "광고", "min_s": 29, "max_s": 31}],
+    "min_short_side": 1080, "containers": ["mp4", "mov"], "max_mb": null,
+    "text_video": [], "text_post": [],
+    "banned": [],
+    "manual": ["대사가 있으면 영어 자막이 화면에 있는지", "접수 양식에서 세로 화면을 받는지", "2025-12-01 이후 완성작인지"]
+  },
+  "봄날엔": {
+    "deadline": "2026-12-31 23:59", "source": "https://www.all-con.co.kr/view/contest/545982 (공용 일감판 12/25 18:27, 19:02. 마감 시각은 적혀 있지 않아 23:59로 두었다)",
+    "formats": [{"name": "영상", "aspect": "9:16", "min_s": 20, "max_s": 40}],
+    "min_short_side": null, "containers": null, "max_mb": null,
+    "text_video": [], "text_post": ["@bomnaln_official", "@yeosu.unnie", "#AI런맛어때_상상해봄", "#봄날엔", "#봄날엔AI공모전"],
+    "banned": [],
+    "manual": ["공모전 엠블럼이 변형 없이 들어갔는지", "메뉴 이름과 소개가 있는지", "길이 규정이 20~30초로 적힌 곳도 있으니 30초 안이면 안전"]
   }
 }

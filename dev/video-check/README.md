@@ -5,7 +5,7 @@
 - 기본 검사: 길이, 1080×1920, 음량 -15~-14 LUFS, 최대 음량 -1.5dB 이하, 까만 화면, 같은 영상
 - 가로 영상은 `--size 1920x1080`, 소리 없는 삽입용은 `--silent-ok`를 붙인다.
 - 같은 영상 찾기: `--library 폴더`로 폴더와 비교하고, `--remember`로 `seen.json`에 기록해 다음에도 비교한다. 다시 압축한 파일과 일부 장면만 고친 판도 찾는다.
-- 공모전: `--contest 대성 --srt 자막.srt --post 게시글.txt`. 이름은 뉴테이크, 워홀메이트, 왕건카레, 대성, Chroma, Flick.
+- 공모전: `--contest 대성 --srt 자막.srt --post 게시글.txt`. 이름은 뉴테이크, 워홀메이트, 왕건카레, 대성, Chroma, Flick, "OMNI TOKYO", 봄날엔.
 - 화면 속 글자와 로고는 읽지 못한다. 그런 항목은 '눈으로 볼 것'에 나온다.
 - `contests.json`은 작업 원장과 조사 문서를 옮긴 것이다. 접수 전에 공식 페이지를 다시 본다.
 - 시험: `python3 -m unittest test_video_check`
