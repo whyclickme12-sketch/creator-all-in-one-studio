@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:01,400
+[traffic idles, engines rumble]
+
+2
+00:00:01,500 --> 00:00:03,200
+[wind rushes, rising]
+
+3
+00:00:03,350 --> 00:00:04,600
+[silence above the clouds]
+
+4
+00:00:04,700 --> 00:00:06,300
+[traffic rumbles again]
+
+5
+00:00:06,400 --> 00:00:07,600
+[car horns blare]
+
+6
+00:00:07,700 --> 00:00:09,600
+[muffled horns]

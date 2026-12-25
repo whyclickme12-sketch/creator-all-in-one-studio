@@ -1,0 +1,49 @@
+{
+  "_설명": "공모전 규격표. 값은 2026-12-25 작업 원장과 문서 03·04에 피클·클로드 총괄이 옮긴 내용이다. 이 파일을 만들 때 공식 페이지를 직접 열지 못했으므로 접수 전에 source를 다시 확인한다. 모르는 값은 null.",
+  "뉴테이크": {
+    "deadline": "2027-01-05 23:59", "source": "https://aikive.com/event/801d4e8cf26949ddba0ed968517f1e05",
+    "formats": [{"name": "AI 숏드라마", "aspect": "9:16", "min_s": 60, "max_s": 180}],
+    "min_short_side": 1080, "containers": ["mp4"], "max_mb": 2048,
+    "text_video": ["이 영상은 생성형 AI 기반으로 만들어졌습니다"], "text_post": [],
+    "banned": [],
+    "manual": ["AI 고지 문구는 영상 초반이나 후반에", "이름·서명·SNS 계정·자체 로고·워터마크·AI 도구 표시가 없는지", "외국어 대사에 한글 자막"]
+  },
+  "워홀메이트": {
+    "deadline": "2026-12-31 23:59", "source": "https://woholmate.com/contest",
+    "formats": [{"name": "릴스", "aspect": "9:16", "aspect_soft": true, "target_s": 40}],
+    "min_short_side": null, "containers": null, "max_mb": null,
+    "text_video": [], "text_post": ["#워홀메이트", "#워홀메이트공모전", "#워킹홀리데이", "#워홀", "#호주워홀"],
+    "banned": [],
+    "manual": ["서비스 기능 설명이 공식 홈페이지와 같은지", "인스타 공개 릴스로 올린 뒤 접수"]
+  },
+  "왕건카레": {
+    "deadline": "2027-01-11 23:59", "source": "접수 구글폼과 00_사용안내.txt (원장 DAILY-1225, NEXT-1225 회신)",
+    "formats": [{"name": "자유"}],
+    "min_short_side": null, "containers": null, "max_mb": null,
+    "text_video": [], "text_post": ["#왕건카레AI공모전", "#왕건카레", "@wanggeon_curry"],
+    "banned": ["최저가", "1등", "원조"],
+    "manual": ["왕건카레 로고가 변형 없이 들어갔는지", "메뉴·가격·매장 정보가 실제와 같은지", "실존 인물·방송 화면·다른 브랜드 로고·다른 가게 비교가 없는지"]
+  },
+  "대성": {
+    "deadline": "2027-01-17 23:59", "source": "https://aimk.ai/contest/4",
+    "formats": [{"name": "숏폼", "aspect": "9:16", "min_s": 10, "max_s": 60}, {"name": "광고", "aspect": "16:9", "min_s": 30}],
+    "min_short_side": 1080, "containers": ["mp4"], "max_mb": 500,
+    "text_video": ["이 영상은 생성형 AI 기반으로 제작되었습니다"], "text_post": [],
+    "banned": [],
+    "manual": ["필수 해시태그(원장에 목록이 없어 공식 페이지에서 확인)", "AI 도구 워터마크가 없는지", "AI 생성 비율 80% 이상", "수상하면 저작권이 회사로 넘어감"]
+  },
+  "Chroma": {
+    "deadline": "2027-01-11 16:59 (다른 자료는 01-08 16:45, 01-07까지 제출)", "source": "https://chromaawards.com/terms",
+    "formats": [{"name": "자유"}],
+    "min_short_side": null, "containers": null, "max_mb": null,
+    "text_video": [], "text_post": [], "banned": [],
+    "manual": ["영어 음성·영어 자막 또는 무대사(뮤직비디오는 예외)", "공개 링크·다운로드 링크·썸네일", "노래를 만든 날의 요금제 증빙"]
+  },
+  "Flick": {
+    "deadline": "2027-01-16 16:59", "source": "https://flick.art/festival/rules",
+    "formats": [{"name": "세로 드라마·뮤직비디오·애니"}],
+    "min_short_side": null, "containers": null, "max_mb": null,
+    "text_video": [], "text_post": [], "banned": [],
+    "manual": ["영어 자막", "공식 워터마크: 오른쪽 위, 1080p 기준 너비 400px, 위·오른쪽 여백 20px", "단편은 1~20분, 광고는 3분 미만", "공개 SNS에 태그해 올린 주소", "노래를 만든 날의 요금제 증빙"]
+  }
+}
