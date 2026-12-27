@@ -5,6 +5,7 @@
   python3 video_check.py 영상.mp4 --contest 대성 --post 게시글.txt --srt 자막.srt
   python3 video_check.py 영상.mp4 --library 폴더     폴더 안의 같은 영상도 찾는다
   python3 video_check.py 영상.mp4 --remember        검사한 영상을 seen.json에 기록한다
+  python3 video_check.py 영상.mp4 --tools "Blender,Tone.js"   쓴 도구의 라이선스 한 줄을 붙인다
 
 영상마다 한 줄: 통과 / 고칠 것 / 검사 못 함. 고칠 것이 있으면 종료값 1.
 화면 속 글자와 로고는 읽지 못하므로 '눈으로 볼 것'에 따로 적는다.
@@ -155,6 +156,22 @@ def contest_check(rule, m, path, srt, post):
     return bad, eye
 
 
+def license_line(names, table):
+    """쓴 도구 이름들 -> (보고에 붙일 한 줄, 고칠 것 목록). 표에 없으면 확인 못 함으로 막는다."""
+    parts, bad = [], []
+    for raw in names:
+        t = table.get(raw.strip().lower())
+        if t is None:
+            parts.append(f"{raw.strip()} 확인 못 함")
+            bad.append(f"{raw.strip()} 라이선스 확인 전에는 쓰지 않기")
+            continue
+        yn = lambda v: "가능" if v else "불가"
+        parts.append(f"{raw.strip()} {t['license']}(상업 {yn(t['ok'])}, 한국 {yn(t['kr'])})")
+        if not (t["ok"] and t["kr"]):
+            bad.append(f"{raw.strip()} 쓴 부분 빼기")
+    return "라이선스: " + "; ".join(parts), bad
+
+
 def check(path, known, size=(1080, 1920), silent_ok=False, rule=None, srt=None, post=None):
     m = probe(path)
     bad, facts = [], [f"{m['dur']:.2f}초", f"{m['w']}x{m['h']}"]
@@ -199,6 +216,7 @@ def main(argv=None):
     ap.add_argument("--library", help="같은 영상을 찾을 폴더")
     ap.add_argument("--seen", default=str(HERE / "seen.json"))
     ap.add_argument("--remember", action="store_true")
+    ap.add_argument("--tools", help="영상에 쓴 도구와 모델 이름, 쉼표로 구분")
     a = ap.parse_args(argv)
     try:
         w, h = a.size.lower().split("x")
@@ -213,6 +231,10 @@ def main(argv=None):
     rule = rules[a.contest] if a.contest else None
     srt = Path(a.srt).read_text("utf-8-sig") if a.srt else None
     post = Path(a.post).read_text("utf-8-sig") if a.post else None
+    lic, lic_bad = None, []
+    if a.tools:
+        table = json.loads((HERE / "tools.json").read_text("utf-8"))
+        lic, lic_bad = license_line([t for t in a.tools.split(",") if t.strip()], table)
     seen_file = Path(a.seen)
     seen = json.loads(seen_file.read_text("utf-8")) if seen_file.exists() else []
     known = list(seen)
@@ -236,6 +258,7 @@ def main(argv=None):
             print(f"검사 못 함 | {name} | {e}")
             code = 2
             continue
+        bad += lic_bad
         line = f"{'고칠 것' if bad else '통과'} | {name} | {', '.join(facts)}"
         if a.contest:
             line += f" | {a.contest} 마감 {rule['deadline']}"
@@ -244,6 +267,8 @@ def main(argv=None):
             code = max(code, 1)
         if eye:
             line += " | 눈으로 볼 것: " + "; ".join(eye)
+        if lic:
+            line += " | " + lic
         print(line)
         known.append(me)
         if a.remember and not any(k["sha256"] == me["sha256"] for k in seen):

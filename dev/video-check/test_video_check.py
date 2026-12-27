@@ -101,6 +101,17 @@ class T(unittest.TestCase):
             if not name.startswith("_"):
                 vc.contest_check(r, m, "a.mp4", None, None)
 
+    def test_license_line(self):
+        table = json.loads((Path(vc.__file__).parent / "tools.json").read_text("utf-8"))
+        line, bad = vc.license_line(["Blender", " Tone.js "], table)
+        self.assertEqual(bad, [])
+        self.assertIn("Tone.js MIT(상업 가능, 한국 가능)", line)
+        line, bad = vc.license_line(["Hunyuan3D-2", "MMAudio", "처음 보는 도구"], table)
+        self.assertIn("한국 불가", line)
+        self.assertIn("상업 불가", line)
+        self.assertEqual(len(bad), 3)
+        self.assertIn("확인 전에는 쓰지 않기", bad[2])
+
 
 if __name__ == "__main__":
     unittest.main()

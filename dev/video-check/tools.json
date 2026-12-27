@@ -1,0 +1,11 @@
+{
+ "_설명": "영상에 쓴 도구와 모델의 라이선스. ok는 상업 사용, kr은 한국 사용. 여기 없는 이름은 '확인 못 함'으로 나오고 쓰지 않는다. 출처는 팀 학습 노트 교육 7(2026-12-28)과 각 도구의 라이선스 원문.",
+ "blender": {"license": "GPL(결과물은 제한 없음)", "ok": true, "kr": true},
+ "ffmpeg": {"license": "LGPL/GPL(결과물은 제한 없음)", "ok": true, "kr": true},
+ "hyperframes": {"license": "Apache 2.0", "ok": true, "kr": true},
+ "tone.js": {"license": "MIT", "ok": true, "kr": true},
+ "remotion": {"license": "소스 공개, 3명 이하 조직만 무료", "ok": true, "kr": true},
+ "hunyuan3d-2": {"license": "Tencent 커뮤니티 라이선스, 적용 지역에서 한국 제외", "ok": false, "kr": false},
+ "mmaudio": {"license": "코드 MIT, 모델 CC-BY-NC(비상업)", "ok": false, "kr": true},
+ "lygia": {"license": "Prosperity(비상업)와 Patron 이중", "ok": false, "kr": true}
+}
